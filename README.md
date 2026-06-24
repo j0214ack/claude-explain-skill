@@ -1,41 +1,42 @@
-# explain (a Claude Code skill)
+# Better human decisions (Claude Code skills)
 
-A Claude Code skill that turns complex things (system architecture, technical
-decisions, debug or review conclusions, what just happened) into a
-self-contained, interactive HTML explanation, then serves it over a local HTTP
-server to view in a browser.
+A small collection of Claude Code skills for keeping a human in the loop and
+making better decisions when you build with AI agents.
 
-Its core idea: diagnose the shape of the topic and who the reader is first, then
-pick the right visual method, instead of blindly reusing the last template. The
-skill is organized in three tiers (A: always do, B: almost always, C: choose by
-topic).
+- **frame-decision**: before you implement an architecture or boundary decision,
+  frame it well. Diverge, question premises, weigh against clear value criteria
+  (simple is not easy), and escalate to the human so they can rule on it without
+  a single follow-up.
+- **review-decision**: once a decision or spec exists, spin a strong-model
+  adversarial reviewer to pressure-test it at the decision level (problem fit,
+  simpler solution, scope, architecture, alternatives, risk).
+- **explain**: turn complex things into a self-contained, interactive HTML
+  explanation, so the human can actually see what is going on and decide.
+
+Together: frame (before) then build then review (after), with explain to
+understand and communicate throughout.
 
 ## Demo
 
 [Hermes architecture, explained](https://j0214ack.github.io/hermes-agent-explained/)
-
-This page is the result of running `/explain` on the Hermes agent codebase. It
-is the unedited output of the skill: a multi-page, single-file, self-contained
-interactive explanation. A class-diagram main view plus a sequence view,
-clickable boxes for detail, generated and verified against the source.
+(the output of running `/explain` on a real codebase)
 
 ## Install
 
-Copy the `skills/explain/` folder into your Claude Code skills directory:
+Copy any skill folder under `skills/` into your Claude Code skills directory:
 
-- User scope: `~/.claude/skills/explain/`
-- Project scope: `<your-project>/.claude/skills/explain/`
+- User scope: `~/.claude/skills/<skill>/`
+- Project scope: `<your-project>/.claude/skills/<skill>/`
 
-Then run `/explain`, or just describe what you want explained or visualized.
+Then invoke with `/<skill>`, or just describe what you want.
 
 ## Notes
 
-- The skill body is written in Traditional Chinese. The generated output follows
+- The skill bodies are written in Traditional Chinese. The work itself adapts to
   the user's language.
-- Output is a single-file, self-contained HTML (no external CDN or libraries),
-  verified against ground truth and screenshot-checked before delivery.
-- The screenshot-verification step uses the chrome-devtools MCP tool. If you do
-  not have it, skip that step.
+- Each skill abstracts the author's personal workflow into a universal core,
+  with a "how I wire it" worked-example section at the bottom that you can
+  replace with your own setup.
 
 ## License
 
